@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel | SecScan</title>
+<meta name="description" content="Sentinel: SecScan is developing Sentinel, an AI-assisted security analysis platform.">
+<meta name="theme-color" content="#071321">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355D8FF' stroke-width='2'%3E%3Cpath d='M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><noscript><nav class="w" aria-label="Main"><ul style="flex-wrap:wrap"><li><a href="index.html">Home</a></li><li><a href="sentinel.html">Sentinel</a></li><li><a href="technology.html">Technology</a></li><li><a href="research.html">Research</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav></noscript></header>
+<main id="main">
+<section class="page"><div class="w duo"><div><h1>Sentinel</h1><p>An AI-assisted security analysis platform, designed to help developers identify potential vulnerabilities, understand why they matter and explore fixes.</p><div class="actions"><a class="btn solid" href="https://hyperdestruct0r.github.io/sentinel/">Explore Sentinel</a></div><p class="dev">Under development. The public version is a frontend prototype.</p></div><figure class="app" style="margin-inline:0">
+<figcaption class="top"><strong>Sentinel</strong><span class="tag">Conceptual interface preview with example content</span></figcaption>
+<div class="panes"><div><p>users.py</p><pre tabindex="0"><code>def find_user(db, request):
+    name = request.args["name"]
+<mark>    query = "SELECT * FROM users WHERE name='" + name + "'"</mark>
+    return db.execute(query)</code></pre></div>
+<div><h3>Potential finding: SQL injection</h3><p>Request input is joined directly into a database query.</p>
+<h3>Explanation</h3><p>A crafted value could change what the query does, not only what it searches for.</p>
+<h3>Suggested remediation</h3><p>Use a parameterized query so the input is treated as data.</p></div></div>
+</figure></div></section>
+<section class=""><div class="w"><h2>Development status</h2><p>Implemented today: the public frontend prototype. Its analysis capabilities should not be treated as operational.</p><div class="rows">
+<div><h3>Vulnerability analysis</h3><p>Help identify potentially vulnerable code and configurations.</p><span class="tag dev-s">In development</span></div>
+<div><h3>Code understanding</h3><p>Analyze code context and explain why a pattern may be concerning.</p><span class="tag exp">Experimental</span></div>
+<div><h3>Security insights</h3><p>Help developers understand security implications and potential risks.</p><span class="tag">Planned</span></div>
+<div><h3>Remediation guidance</h3><p>Explain possible ways to improve security.</p><span class="tag">Planned</span></div>
+</div></div></section><section class="meet"><div class="w"><h2>How Sentinel approaches analysis</h2><p>This is the intended process, not a description of a working pipeline.</p><ol class="flow"><li><h3>Read</h3><p>Take in code and its context.</p></li><li><h3>Trace</h3><p>Follow untrusted data.</p></li><li><h3>Assess</h3><p>Weigh evidence and impact.</p></li><li><h3>Explain</h3><p>Describe the cause and possible fixes.</p></li></ol></div></section><section class=""><div class="w"><h2>Development roadmap</h2><ol class="road">
+<li><h3>Core platform</h3><p>Scanner infrastructure and initial AI interface.</p><span class="tag">In progress</span></li>
+<li><h3>Improved intelligence</h3><p>Better vulnerability understanding and finding prioritization.</p><span class="tag">Developing</span></li>
+<li><h3>Expanded analysis</h3><p>Broader language, framework and project support.</p><span class="tag">Planned</span></li>
+<li><h3>Product experience</h3><p>Improved interface, documentation and product access.</p><span class="tag">Planned</span></li>
+</ol></div></section>
+</main>
+<footer id="bottom"></footer>
+</body>
+</html>

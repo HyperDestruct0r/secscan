@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology | SecScan</title>
+<meta name="description" content="Technology: SecScan is developing Sentinel, an AI-assisted security analysis platform.">
+<meta name="theme-color" content="#071321">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355D8FF' stroke-width='2'%3E%3Cpath d='M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><noscript><nav class="w" aria-label="Main"><ul style="flex-wrap:wrap"><li><a href="index.html">Home</a></li><li><a href="sentinel.html">Sentinel</a></li><li><a href="technology.html">Technology</a></li><li><a href="research.html">Research</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav></noscript></header>
+<main id="main">
+<section class="page"><div class="w"><h1>The thinking behind the analysis</h1><p>Our technical direction for SecScan and Sentinel. These are areas of work, not demonstrated performance.</p></div></section><section class="meet"><div class="w"><h2>Following data through code</h2><p>Analysis can trace a value from where it enters to where it is used, and ask what protects it on the way.</p><ol class="chain"><li><h3>Source</h3><code>name = request.args["name"]</code><p>Data arrives from someone outside the program.</p></li><li><h3>Transformation</h3><code>q = "…WHERE name='" + name + "'"</code><p>The value is changed or combined. It is still untrusted.</p></li><li><h3>Validation</h3><code>no check on this path</code><p>Is the value checked or safely encoded for where it is going?</p></li><li><h3>Sensitive sink</h3><code>db.execute(q)</code><p>An operation where untrusted data can do harm.</p></li></ol><p style="margin-top:20px">Illustrative example, not scan output. Here the fix is a parameterized query, which keeps the value separate from the SQL.</p></div></section><section class=""><div class="w"><article class="topic"><div><h2>Security engineering</h2><p>Analysis starts from how weaknesses arise. A trust boundary is where outside data enters your program, and checks belong there.</p></div><ul class="viz" aria-label="Trust boundary"><li>Outside: browsers, uploads, other services</li><li class="gap">Trust boundary: authenticate, validate</li><li>Inside: application logic and data</li></ul></article><article class="topic"><div><h2>Machine learning</h2><p>Models may help read and explain unfamiliar code. They can be confidently wrong, so suggestions need checking.</p></div><ul class="viz" aria-label="How a model suggestion is checked"><li>Model suggests a possible issue</li><li>Check it against evidence in the code</li><li class="hot">A person decides</li></ul></article><article class="topic"><div><h2>Vulnerability analysis</h2><p>A matching pattern is only a candidate. The questions after it decide whether it matters.</p></div><ul class="viz" aria-label="Questions asked of a candidate finding"><li>Does the code match a known weakness?</li><li>Can untrusted input reach it?</li><li class="hot">Can that input cause harm?</li></ul></article><article class="topic"><div><h2>Finding prioritization</h2><p>Order findings by likely impact and reachability.</p></div><div class="viz"><div class="matrix"><div class="mid">High impact, hard to reach<br><strong>Plan a fix</strong></div><div class="hot">High impact, easy to reach<br><strong>Fix first</strong></div><div>Low impact, hard to reach<br><strong>Note it</strong></div><div class="mid">Low impact, easy to reach<br><strong>Schedule</strong></div></div></div></article><article class="topic"><div><h2>False-positive reduction</h2><p>Context can lower a warning that does not apply. The risk to manage is hiding a real issue.</p></div><ul class="viz" aria-label="The same query with and without a safeguard"><li class="hot">Input joined into SQL: keep the warning</li><li>Input bound as a parameter: injection warning does not apply</li></ul></article></div></section>
+</main>
+<footer id="bottom"></footer>
+</body>
+</html>
