@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecScan | Intelligent software security, in development</title>
+<meta name="description" content="SecScan is developing Sentinel, an AI-assisted security analysis platform to help developers understand and fix vulnerabilities.">
+<meta property="og:title" content="SecScan and Sentinel">
+<meta property="og:description" content="Intelligent security analysis, currently in development.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#071321">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355D8FF' stroke-width='2'%3E%3Cpath d='M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071321;--navy2:#0B1929;--steel:#10283B;--cyan:#55D8FF;--gold:#D5AD65;--white:#F4F7FA;--muted:#9BB2C5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--navy);color:var(--white);font:400 1.05rem/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.w{width:min(1120px,100% - 40px);margin:auto}
+h1,h2,h3{font-weight:500;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.5vw,5rem);max-width:14ch}
+h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:20px}
+h3{font-size:1.25rem;margin-bottom:8px}
+p{color:var(--muted);max-width:60ch}
+section{padding:clamp(72px,10vw,128px) 0}
+.skip{position:absolute;left:12px;top:-100px;z-index:20;background:var(--navy);color:var(--white);padding:10px 14px;border:1px solid var(--cyan);border-radius:4px}
+.skip:focus{top:12px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+header{position:sticky;top:0;z-index:5;background:#071321f2;border-bottom:1px solid var(--steel)}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:600}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center;font-size:.95rem}
+nav a:hover,footer a:hover{color:var(--cyan)}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--cyan);border-radius:3px;font-weight:600}
+.btn:hover{background:#55d8ff1f}
+.solid,.solid:hover{background:var(--cyan);color:var(--navy)!important}.solid:hover{background:#8ae5ff}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+#menu{display:none;background:none;border:1px solid var(--steel);color:inherit;font:inherit;padding:6px 12px}
+.hero{position:relative;overflow:hidden;min-height:82vh;display:flex;align-items:center;background:linear-gradient(#10283b80 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#10283b80 1px,transparent 1px) 0 0/48px 48px}
+.hero .w{position:relative}.hero p{margin-top:24px;font-size:1.2rem}
+.trace{position:absolute;right:0;top:12%;width:46%;height:76%;opacity:.55}
+.dev{color:var(--gold);font-size:.95rem}
+.meet{background:var(--navy2)}
+.rot{font-size:clamp(1.9rem,4.8vw,3.8rem);font-weight:500;line-height:1.16;margin:48px 0 12px;border-block:1px solid var(--steel);padding:30px 0;display:grid;grid-template-columns:1fr;gap:8px;max-width:100%}
+.rot-lead,.rot-tail{display:block}
+.slot{display:block;position:relative;height:1.2em;overflow:hidden;color:var(--cyan);white-space:nowrap;max-width:100%}
+.slot span{display:block;position:absolute;inset:0 auto auto 0;transition:transform .55s ease,opacity .55s ease}
+.slot .out{transform:translateY(-110%);opacity:0}.slot .in{transform:translateY(110%);opacity:0;transition:none}
+#pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
+.app{margin-top:40px;border:1px solid #24465f;border-radius:8px;background:var(--navy);overflow:hidden;box-shadow:0 30px 80px #0008}
+.top{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--steel);font-size:.9rem}
+.panes{display:grid;grid-template-columns:1.3fr 1fr}
+.panes>div{padding:24px;min-width:0}.panes>div+div{border-left:1px solid var(--steel)}
+pre{overflow-x:auto;font:.85rem/2 ui-monospace,monospace;color:var(--muted)}
+mark{background:#d5ad6526;color:var(--white);display:block;border-left:2px solid var(--gold);padding-left:6px}
+.app h3{font-size:1rem;margin-top:18px}.app h3:first-child{margin-top:0}.app p{font-size:.92rem}
+.rows{margin-top:40px;border-top:1px solid var(--steel)}
+.rows>div{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--steel)}
+.tag{font-size:.85rem;color:var(--gold);white-space:nowrap}
+.light{background:var(--white);color:var(--navy)}.light p{color:#3d566b}
+.light h2{max-width:18ch;font-size:clamp(2.2rem,5vw,4.2rem)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;list-style:none;counter-reset:p}
+.pillars li{border-top:2px solid var(--navy);padding-top:20px;counter-increment:p}.pillars h3::before{content:counter(p) ". "}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}
+dt{font-weight:600;margin-top:20px}dd{color:var(--muted)}
+.road{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr)}
+.road li{border-top:1px solid var(--cyan);padding:28px 24px 0 0;position:relative}
+.road li::before{content:"";position:absolute;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--cyan)}
+.topics{list-style:none}.topics li{padding:18px 0;border-bottom:1px solid var(--steel);font-size:1.2rem}
+.cta{text-align:center;background:var(--steel)}.cta p{margin:auto}.cta .actions{justify-content:center}
+footer{padding:56px 0 32px;font-size:.95rem}.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer ul{list-style:none;display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:760px){
+.js #menu{display:block}.js nav{display:none;width:100%}.js nav.open{display:block}
+nav ul{flex-direction:column;align-items:flex-start;gap:14px;padding:12px 0 20px}
+html:not(.js) header{position:static}html:not(.js) nav ul{flex-direction:row;flex-wrap:wrap}
+.panes,.pillars,.split,.road,.rows>div{grid-template-columns:1fr}
+.panes>div+div{border-left:0;border-top:1px solid var(--steel)}
+.rows>div{gap:8px}.road li{padding-bottom:28px}.trace{display:none}
+.rot{font-size:clamp(1.8rem,7vw,2.8rem);padding:24px 0;margin-top:34px}
+.slot{font-size:clamp(1.55rem,6.5vw,2.65rem);height:1.25em}
+.top{flex-wrap:wrap}.app .panes>div{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slot span{transition:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className='js'</script>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w bar">
+<a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#55D8FF" stroke-width="1.5" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8 9h5l-2 6h5"/></svg>SecScan</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul>
+<li><a href="#home">Home</a></li><li><a href="#technology">Technology</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+<li><a class="btn" href="https://hyperdestruct0r.github.io/sentinel/">Explore Sentinel</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="home">
+<svg class="trace" viewBox="0 0 500 500" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid meet"><g stroke="#24567a"><path d="M20 90H170L240 160H470M80 420H200L300 320V240L380 160M300 320H470"/></g><path d="M20 90H170L240 160H380L470 250" stroke="#55D8FF" stroke-width="2"/><g fill="#071321" stroke="#55D8FF"><circle cx="20" cy="90" r="7"/><circle cx="240" cy="160" r="7"/><circle cx="300" cy="320" r="7"/></g><circle cx="470" cy="250" r="10" stroke="#D5AD65" stroke-width="3"/></svg>
+<div class="w"><h1>Advancing the way we understand software security.</h1>
+<p>We're developing intelligent security technology to help identify vulnerabilities, understand security risks, and make software safer.</p>
+<div class="actions"><a class="btn solid" href="#sentinel">Discover Sentinel</a><a class="btn" href="#approach">Our approach</a></div></div>
+</section>
+
+<section class="meet" id="sentinel"><div class="w">
+<h2>Meet Sentinel.</h2>
+<p>An AI-assisted security analysis platform designed to help developers identify potential vulnerabilities, understand their causes, and explore ways to improve software security.</p>
+<div class="rot" aria-label="Explore vulnerability analysis, code security, threat detection, security insights and remediation guidance with Sentinel."><span class="rot-lead" aria-hidden="true">Explore</span><span class="slot" aria-hidden="true"><span id="word">Vulnerability Analysis</span></span><span class="rot-tail" aria-hidden="true">with Sentinel.</span></div>
+<button id="pause" hidden type="button" aria-pressed="false">Pause rotation</button>
+<p class="dev">Sentinel is under development. What you can visit today is a frontend prototype.</p>
+<div class="actions"><a class="btn solid" href="https://hyperdestruct0r.github.io/sentinel/">Explore Sentinel</a></div>
+
+<figure class="app" style="margin-inline:0">
+<figcaption class="top"><strong>Sentinel</strong><span class="tag">Conceptual interface preview with example content</span></figcaption>
+<div class="panes"><div><p>users.py</p><pre tabindex="0"><code>def find_user(db, request):
+    name = request.args["name"]
+<mark>    query = "SELECT * FROM users WHERE name='" + name + "'"</mark>
+    return db.execute(query)</code></pre></div>
+<div><h3>Potential finding: SQL injection</h3><p>Request input is joined directly into a database query.</p>
+<h3>Explanation</h3><p>A crafted value could change what the query does, not only what it searches for.</p>
+<h3>Suggested remediation</h3><p>Use a parameterized query so the input is treated as data.</p></div></div>
+</figure>
+</div></section>
+
+<section id="capabilities"><div class="w">
+<h2>What Sentinel is being built to do</h2>
+<p>These are intended capabilities. None should be treated as fully operational; the interface prototype is the current public milestone.</p>
+<div class="rows">
+<div><h3>Vulnerability analysis</h3><p>Help identify potentially vulnerable code and configurations.</p><span class="tag">In development</span></div>
+<div><h3>Code understanding</h3><p>Analyze code context and explain why a pattern may be concerning.</p><span class="tag">Experimental</span></div>
+<div><h3>Security insights</h3><p>Help developers understand security implications and potential risks.</p><span class="tag">Planned</span></div>
+<div><h3>Remediation guidance</h3><p>Explain possible ways to improve security.</p><span class="tag">Planned</span></div>
+</div></div></section>
+
+<section class="light" id="approach"><div class="w">
+<h2>Security should be understood, not just detected.</h2>
+<p>A matched pattern is a starting point. We want to examine the mechanism behind it.</p>
+<ol class="pillars">
+<li><h3>Detection</h3><p>Identify potentially problematic code and configurations.</p></li>
+<li><h3>Understanding</h3><p>Examine why something may be vulnerable, including where data comes from and where it goes.</p></li>
+<li><h3>Improvement</h3><p>Help developers understand possible remediation and its trade-offs.</p></li>
+</ol></div></section>
+
+<section id="technology"><div class="w split">
+<div><h2>Technology direction</h2><p>These are the areas of work behind SecScan and Sentinel. They describe our direction, not demonstrated performance.</p></div>
+<dl>
+<dt>Security engineering</dt><dd>Grounding analysis in how real weaknesses arise.</dd>
+<dt>Machine learning</dt><dd>Investigating where models can assist review, and where they fall short.</dd>
+<dt>Vulnerability analysis and code understanding</dt><dd>Reading code in context, including how data flows through it.</dd>
+<dt>Finding prioritization</dt><dd>Helping the most consequential issues surface first.</dd>
+<dt>False-positive reduction</dt><dd>Working to cut noise that wastes developers' time.</dd>
+</dl></div></section>
+
+<section class="meet" id="roadmap"><div class="w">
+<h2>Development roadmap</h2>
+<!-- To update: edit the status text in each item -->
+<ol class="road">
+<li><h3>Core platform</h3><p>Scanner infrastructure and initial AI interface.</p><span class="tag">In progress</span></li>
+<li><h3>Improved intelligence</h3><p>Better vulnerability understanding and finding prioritization.</p><span class="tag">Developing</span></li>
+<li><h3>Expanded analysis</h3><p>Broader language, framework and project support.</p><span class="tag">Planned</span></li>
+<li><h3>Product experience</h3><p>Improved interface, documentation and product access.</p><span class="tag">Planned</span></li>
+</ol></div></section>
+
+<section id="about"><div class="w split">
+<div><h2>About SecScan</h2><p>SecScan is the organization developing Sentinel. Our aim is security tooling that helps developers learn what is wrong and why.</p></div>
+<div id="research"><h3>Research and innovation</h3><p>Technical articles are not published yet. Topics we plan to explore:</p>
+<!-- To add an article: put a link inside a list item -->
+<ul class="topics"><li>Machine learning for vulnerability analysis</li><li>Improving false-positive handling</li><li>Code understanding and data-flow analysis</li><li>Evaluating security detection performance</li></ul></div>
+</div></section>
+
+<section class="cta" id="contact"><div class="w">
+<h2>Explore a new approach to software security.</h2>
+<p>Discover Sentinel and follow the development of intelligent security analysis. Direct contact details are not available yet.</p>
+<div class="actions"><a class="btn solid" href="https://hyperdestruct0r.github.io/sentinel/">Explore Sentinel</a></div>
+</div></section>
+</main>
+<footer><div class="w foot">
+<div><strong>SecScan</strong><p>Developing intelligent security analysis technology.</p></div>
+<nav aria-label="Footer"><ul style="flex-direction:row"><li><a href="#home">Home</a></li><li><a href="#technology">Technology</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="https://hyperdestruct0r.github.io/sentinel/">Sentinel</a></li></ul></nav>
+<p>© <span id="year">2026</span> SecScan</p>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id), nav=$('nav'), menu=$('menu');
+$('year').textContent=new Date().getFullYear();
+const setMenu=open=>{nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+const words=['Vulnerability Analysis','Code Security','Threat Detection','Security Insights','Remediation Guidance'];
+const word=$('word'), pause=$('pause');
+let i=0, paused=false;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  pause.hidden=false;
+  pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume rotation':'Pause rotation';pause.setAttribute('aria-pressed',String(paused))};
+  window.setInterval(()=>{
+    if(paused||document.hidden)return;
+    word.classList.add('out');
+    window.setTimeout(()=>{
+      word.textContent=words[i=(i+1)%words.length];
+      word.classList.remove('out');
+      word.classList.add('in');
+      void word.offsetWidth;
+      word.classList.remove('in');
+    },560);
+  },3800);
+}
+</script>
+</body>
+</html>
