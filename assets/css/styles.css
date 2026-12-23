@@ -195,3 +195,34 @@ html { scroll-behavior: auto }
 
 /* Article page spacing */
 .article .page h1 { margin-top: 16px }
+
+/* Neural Grid background */
+.hero,.page { background: linear-gradient(90deg,#071321 25%,#07132166),url(../neural-grid.svg) center/cover,#071321 }
+.page { background: linear-gradient(90deg,#071321 55%,#071321b3),url(../neural-grid.svg) right top/cover,#071321 }
+
+/* Grouped navigation */
+header nav ul { gap: 20px }
+nav details { position: relative }
+nav summary { cursor: pointer; color: var(--muted); padding: 8px 0 }
+nav summary:hover, nav summary:focus-visible, nav .on summary { color: var(--white) }
+header nav details ul { position: absolute; top: 100%; left: -12px; min-width: 210px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 12px; background: var(--navy2); border: 1px solid var(--line) }
+
+/* Shared additions */
+.crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 16px }
+.foot { grid-template-columns: 1.6fr repeat(4,1fr) }
+.foot ul { grid-template-columns: 1fr }
+.tag.ok { color: var(--cyan) }
+.tag.ok::before { border-color: var(--cyan); background: var(--cyan) }
+.q { border-top: 1px solid var(--steel); padding: 18px 0 }
+.q summary { cursor: pointer; font-weight: 500 }
+.search input { font: inherit; padding: 8px 12px; background: var(--navy); color: var(--white); border: 1px solid var(--line); max-width: 100% }
+.svc { list-style: none }
+.svc li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.state { color: var(--muted) }
+.state::before { content: "○ " }
+.state[data-s="operational"] { color: var(--cyan) }
+.state[data-s="degraded"], .state[data-s="partial"], .state[data-s="maintenance"] { color: var(--gold) }
+.state[data-s="major"] { color: #ff8a80 }
+@media(max-width:1000px) { .foot { grid-template-columns: 1fr 1fr } }
+@media(max-width:920px) { header nav details ul { position: static; border: 0; background: none } }
+@media(max-width:560px) { .foot { grid-template-columns: 1fr } }
