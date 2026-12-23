@@ -2,9 +2,9 @@
 Static HTML, CSS and JavaScript. No build step.
 
 ## Files
-- Seven pages in the root (article.html is an unpublished draft template).
-- assets/css/styles.css, assets/js/main.js (optional enhancements), assets/logo.svg, assets/fonts/ (Inter, SIL OFL 1.1).
-- The header and footer are written into every page: apply navigation changes to all seven.
+- Pages in the root, plus status/index.html. article.html is an unpublished draft template.
+- assets/neural-grid.svg is the shared background; assets/js/status-data.js holds status data.
+- The header and footer are written into every page: apply navigation changes to all of them.
 
 ## Publishing an article
 Copy article.html, follow the comment inside it, then add an entry on research.html.
