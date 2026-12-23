@@ -21,6 +21,21 @@
       matchMedia('(min-width: 921px)').addEventListener('change', () => setMenu(false));
     }
 
+    const drops = document.querySelectorAll('nav details');
+    const shut = keep => drops.forEach(d => { if (d !== keep) d.open = false; });
+    addEventListener('click', e => shut(e.target.closest('nav details')));
+    addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+    const q = byId('q');
+    if (q) {
+      q.parentElement.hidden = false;
+      const items = q.closest('section').querySelectorAll('.cats > div');
+      q.addEventListener('input', () => {
+        items.forEach(i => { i.hidden = !i.textContent.toLowerCase().includes(q.value.trim().toLowerCase()); });
+        byId('none').hidden = [...items].some(i => !i.hidden);
+      });
+    }
+
     const word = byId('word'), pause = byId('pause');
     if (!word || !pause || reduce.matches) return;
     const words = ['Vulnerability Analysis', 'Code Security', 'Threat Detection', 'Security Insights', 'Remediation Guidance'];
