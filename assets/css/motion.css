@@ -1,13 +1,15 @@
 /* Pass 1.1: showcase and motion. Loaded after styles.css */
 .show{position:relative;isolation:isolate;overflow:hidden;min-height:min(720px,90vh);display:flex;align-items:center;border-block:1px solid var(--steel)}
-.show>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.4);z-index:-2}
-.show::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071321e0 0%,#071321c7 34%,#07132152 66%,#0713212e 100%)}
+.show>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.2);z-index:-2}
+.show::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071321eb 0%,#071321e0 46%,#07132166 70%,#0713213d 100%)}
 .show .copy-col{max-width:480px}
+.show .rot{font-size:clamp(1.8rem,3.3vw,2.7rem)}
+@media(min-width:761px){.show .slot{font-size:inherit}}
 .show .vctl{position:absolute;right:16px;bottom:16px;padding:6px 12px;background:var(--navy);color:var(--white);border:1px solid var(--line);border-radius:3px;font:inherit;font-size:.85rem;cursor:pointer}
 .show .vctl[hidden]{display:none}
 .btn{transition:background .2s,box-shadow .2s}
 .btn:hover{box-shadow:0 0 18px #55d8ff40}
-@media(max-width:1100px){.show::after{background:#071321c7}}
+@media(max-width:1100px){.show::after{background:#071321db}}
 @media(prefers-reduced-motion:no-preference){
 .rv{opacity:0;transform:translateY(22px)}
 .rv.in-view{opacity:1;transform:none;transition:opacity .6s,transform .6s}
