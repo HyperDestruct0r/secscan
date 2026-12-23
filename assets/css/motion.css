@@ -1,13 +1,13 @@
 /* Pass 1.1: showcase and motion. Loaded after styles.css */
 .show{position:relative;isolation:isolate;overflow:hidden;min-height:min(720px,90vh);display:flex;align-items:center;border-block:1px solid var(--steel)}
-.show>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2;opacity:.75}
-.show::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--navy) 32%,#071321cc 50%,#07132126)}
+.show>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.4);z-index:-2}
+.show::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071321e0 0%,#071321c7 34%,#07132152 66%,#0713212e 100%)}
 .show .copy-col{max-width:480px}
 .show .vctl{position:absolute;right:16px;bottom:16px;padding:6px 12px;background:var(--navy);color:var(--white);border:1px solid var(--line);border-radius:3px;font:inherit;font-size:.85rem;cursor:pointer}
 .show .vctl[hidden]{display:none}
 .btn{transition:background .2s,box-shadow .2s}
 .btn:hover{box-shadow:0 0 18px #55d8ff40}
-@media(max-width:760px){.show{display:block;padding-top:0}.show>video{position:static;height:auto;aspect-ratio:16/9;opacity:1;z-index:0;margin-bottom:32px}.show::after{display:none}.show .vctl{top:12px;bottom:auto}}
+@media(max-width:1100px){.show::after{background:#071321c7}}
 @media(prefers-reduced-motion:no-preference){
 .rv{opacity:0;transform:translateY(22px)}
 .rv.in-view{opacity:1;transform:none;transition:opacity .6s,transform .6s}
@@ -15,7 +15,3 @@
 .hero p{animation-delay:.15s}.hero .actions{animation-delay:.3s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 }
-/* Demo fidelity: show the whole interface beside the copy, sidebar included */
-.show::after{display:none}
-@media(min-width:1101px){.show>video{inset:auto 0 auto auto;top:50%;transform:translateY(-50%);width:55%;height:auto;aspect-ratio:16/9;opacity:1;border:1px solid var(--line)}}
-@media(max-width:1100px){.show{display:block;padding-top:0}.show>video{position:static;width:100%;height:auto;aspect-ratio:16/9;opacity:1;margin-bottom:32px;z-index:0}.show .vctl{top:12px;bottom:auto}}
